@@ -1,0 +1,127 @@
+{
+  "architecture": "DefectSEResNet (3 SE-ResNet stages + GAP)",
+  "parameters": 126418,
+  "classes": [
+    "clean",
+    "scratch",
+    "pinhole",
+    "solder_bridge",
+    "missing_component",
+    "copper_spur"
+  ],
+  "dataset": {
+    "total_images": 1440,
+    "train": 1008,
+    "val": 216,
+    "test": 216,
+    "resolution": "64x64 RGB"
+  },
+  "training": {
+    "epochs": 14,
+    "train_time_sec": 186.04,
+    "best_val_macro_f1": 1.0,
+    "final_history": [
+      {
+        "epoch": 12,
+        "train_loss": 0.2703,
+        "val_acc": 1.0,
+        "val_macro_f1": 1.0
+      },
+      {
+        "epoch": 13,
+        "train_loss": 0.2688,
+        "val_acc": 1.0,
+        "val_macro_f1": 1.0
+      },
+      {
+        "epoch": 14,
+        "train_loss": 0.2665,
+        "val_acc": 1.0,
+        "val_macro_f1": 1.0
+      }
+    ]
+  },
+  "test_metrics": {
+    "fp32_accuracy_pct": 100.0,
+    "fp32_macro_f1_pct": 100.0,
+    "torchscript_accuracy_pct": 100.0,
+    "per_class_f1": {
+      "clean": 100.0,
+      "scratch": 100.0,
+      "pinhole": 100.0,
+      "solder_bridge": 100.0,
+      "missing_component": 100.0,
+      "copper_spur": 100.0
+    },
+    "confusion_matrix": [
+      [
+        36,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        36,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        36,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        36,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        36,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        36
+      ]
+    ]
+  },
+  "serving_benchmarks": {
+    "pytorch_fp32": {
+      "p50_ms": 8.241,
+      "p95_ms": 12.425,
+      "mean_ms": 8.532,
+      "fps": 117.2,
+      "size_kb": 519.4
+    },
+    "torchscript_fp32": {
+      "p50_ms": 7.19,
+      "p95_ms": 20.734,
+      "mean_ms": 10.916,
+      "fps": 91.6,
+      "size_kb": 595.9
+    },
+    "fp16_weights": {
+      "size_kb": 270.8,
+      "compression_ratio": 1.92
+    }
+  }
+}
